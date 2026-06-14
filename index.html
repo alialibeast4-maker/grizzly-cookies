@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grizzly Cookies & Smoothies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --brown: #5C3A1E;
+      --dark-brown: #3E2510;
+      --gold: #F5A623;
+      --cream: #FFF8E7;
+      --pink: #FF6B8A;
+      --green: #4CAF50;
+      --orange: #FF8C42;
+      --berry: #8B1E5E;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--cream);
+      color: var(--brown);
+      overflow-x: hidden;
+    }
+
+    /* ── Falling Chips ── */
+    .chip-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+    .chip {
+      position: absolute;
+      top: -40px;
+      width: 18px;
+      height: 18px;
+      background: var(--brown);
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: fall linear infinite;
+    }
+    .chip::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(0.8); opacity: 0; }
+      10% { opacity: 0.7; }
+      100% { transform: translateY(100vh) rotate(720deg) scale(1.2); opacity: 0; }
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #5C3A1E 0%, #8B5E3C 50%, #5C3A1E 100%);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px 50px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      background: var(--cream);
+      border-radius: 30px 30px 0 0;
+    }
+    .hero-bear {
+      font-size: 80px;
+      display: block;
+      animation: bearBounce 2s ease-in-out infinite;
+    }
+    @keyframes bearBounce {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+    .hero h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.8rem, 6vw, 3.2rem);
+      margin: 10px 0 8px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .hero-tagline {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1rem;
+      margin-top: 12px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .hero-phone {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 28px;
+      background: var(--gold);
+      color: var(--dark-brown);
+      font-weight: 800;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .hero-phone:hover { transform: scale(1.05); }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--dark-brown);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      transition: background 0.3s;
+    }
+    nav a:hover { background: rgba(255,255,255,0.15); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    .section-title span {
+      background: var(--cream);
+      padding: 0 20px;
+      position: relative;
+      z-index: 1;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ── Specialties Grid ── */
+    .specials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .special-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px 16px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .special-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    .special-card .icon {
+      font-size: 42px;
+      display: block;
+      margin-bottom: 10px;
+      animation: floatSmooth 3s ease-in-out infinite;
+    }
+    @keyframes floatSmooth {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .special-card h3 { font-size: 1rem; margin-bottom: 4px; }
+    .special-card p { font-size: 0.85rem; color: #888; }
+
+    /* ── Smoothies ── */
+    .smoothies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .smoothie-card {
+      background: linear-gradient(145deg, #fff, #faf0e6);
+      border-radius: 20px;
+      padding: 28px 16px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .smoothie-card:hover { transform: translateY(-6px); }
+    .smoothie-card .icon {
+      font-size: 48px;
+      display: inline-block;
+      animation: smoothieFloat 4s ease-in-out infinite;
+    }
+    .smoothie-card:nth-child(2) .icon { animation-delay: 0.5s; }
+    .smoothie-card:nth-child(3) .icon { animation-delay: 1s; }
+    .smoothie-card:nth-child(4) .icon { animation-delay: 1.5s; }
+    .smoothie-card:nth-child(5) .icon { animation-delay: 2s; }
+    .smoothie-card:nth-child(6) .icon { animation-delay: 2.5s; }
+    @keyframes smoothieFloat {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(-3deg); }
+      75% { transform: translateY(-5px) rotate(3deg); }
+    }
+    .smoothie-card h3 { font-size: 1rem; margin: 8px 0 4px; }
+    .smoothie-card .price { color: var(--orange); font-weight: 800; font-size: 1.1rem; }
+
+    /* ── Gallery ── */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      aspect-ratio: 1;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      background: linear-gradient(145deg, #f5e6d3, #e8d5c0);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+      overflow: hidden;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .gallery-item:hover { transform: scale(1.05); }
+
+    /* ── Menu Images ── */
+    .menu-imgs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .menu-imgs img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .menu-imgs img:hover { transform: scale(1.03); }
+
+    /* ── Reviews ── */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .review-card::before {
+      content: '\201C';
+      font-size: 4rem;
+      color: var(--gold);
+      position: absolute;
+      top: 4px;
+      left: 14px;
+      opacity: 0.3;
+      font-family: serif;
+      line-height: 1;
+    }
+    .review-card p { font-size: 0.9rem; margin-bottom: 10px; font-style: italic; }
+    .review-card .author { font-weight: 700; color: var(--brown); }
+    .review-card .stars { color: var(--gold); letter-spacing: 2px; }
+
+    /* ── Order / Contact ── */
+    .order-section {
+      background: linear-gradient(135deg, #5C3A1E, #8B5E3C);
+      color: #fff;
+      border-radius: 24px;
+      padding: 40px 30px;
+      margin-top: 10px;
+    }
+    .order-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      align-items: flex-start;
+    }
+    .order-info { flex: 1; min-width: 200px; }
+    .order-info h3 { font-family: 'Fredoka One', cursive; font-size: 1.3rem; margin-bottom: 14px; }
+    .order-info p { margin-bottom: 6px; font-size: 0.95rem; }
+    .order-info .hours { margin-top: 14px; }
+    .order-info .hours td { padding: 2px 12px 2px 0; font-size: 0.9rem; }
+    .order-info .hours .day { font-weight: 700; }
+
+    form {
+      flex: 1;
+      min-width: 260px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(4px);
+    }
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.9);
+      color: var(--brown);
+    }
+    form textarea { resize: vertical; min-height: 70px; }
+    form button {
+      width: 100%;
+      padding: 12px;
+      background: var(--gold);
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--dark-brown);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    form button:hover { transform: scale(1.02); }
+
+    /* ── Map ── */
+    .map-placeholder {
+      height: 250px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #e8d5c0, #d4c4b0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--brown);
+      margin-top: 30px;
+    }
+    .map-placeholder .big { font-size: 2.5rem; margin-bottom: 8px; }
+
+    /* ── Crumble Effect ── */
+    .crumble-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+    }
+    .crumble {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--brown);
+      border-radius: 2px;
+      opacity: 0;
+      animation: crumbleFade 1s ease-out forwards;
+    }
+    @keyframes crumbleFade {
+      0% { opacity: 0.8; transform: translate(0,0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(360deg); }
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark-brown);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--gold); }
+    footer .social { margin-top: 10px; font-size: 1.5rem; letter-spacing: 12px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero { padding: 40px 16px 36px; }
+      .hero-bear { font-size: 60px; }
+      .container { padding: 30px 14px; }
+      .order-section { padding: 24px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Falling Chips -->
+  <div class="chip-container" id="chipContainer"></div>
+
+  <!-- Crumble container -->
+  <div class="crumble-container" id="crumbleContainer"></div>
+
+  <!-- ─── HERO ─── -->
+  <header class="hero">
+    <span class="hero-bear">🐻</span>
+    <h1>Grizzly Cookies &amp; Smoothies</h1>
+    <p>Freshly baked giant cookies, handcrafted desserts, and refreshing smoothies made fresh every day.</p>
+    <div class="hero-tagline">"Baked Big. Served Fresh. Loved By Everyone."</div>
+    <a class="hero-phone" href="tel:+13472473201">📞 347-247-3201</a>
+  </header>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <a href="#specials">🍪 Specialties</a>
+    <a href="#smoothies">🥤 Smoothies</a>
+    <a href="#gallery">📸 Gallery</a>
+    <a href="#reviews">⭐ Reviews</a>
+    <a href="#order">🛒 Order</a>
+  </nav>
+
+  <!-- ─── SPECIALTIES ─── -->
+  <section class="container" id="specials">
+    <h2 class="section-title"><span>🍪 Our Specialties</span></h2>
+    <div class="specials-grid">
+      <div class="special-card"><span class="icon">🍪</span><h3>Giant Chocolate Chip Cookie Cakes</h3><p>Our signature oversized cookie cakes</p></div>
+      <div class="special-card"><span class="icon">🍪</span><h3>Fresh Baked Chocolate Chip Cookies</h3><p>Classic, warm &amp; gooey</p></div>
+      <div class="special-card"><span class="icon">🍫</span><h3>Double Chocolate Cookies</h3><p>Rich cocoa with chocolate chunks</p></div>
+      <div class="special-card"><span class="icon">🤍</span><h3>White Chocolate Chip Cookies</h3><p>Creamy white chocolate in every bite</p></div>
+      <div class="special-card"><span class="icon">🎨</span><h3>Custom Cookie Cakes</h3><p>Your design, our baking</p></div>
+      <div class="special-card"><span class="icon">🎂</span><h3>Birthday Cookie Cakes</h3><p>Personalized with your message</p></div>
+      <div class="special-card"><span class="icon">🍽️</span><h3>Party Trays &amp; Catering</h3><p>Perfect for any event</p></div>
+    </div>
+  </section>
+
+  <!-- ─── MENU IMAGES ─── -->
+  <section class="container" id="menu-photos">
+    <h2 class="section-title"><span>📸 From Our Kitchen</span></h2>
+    <div class="menu-imgs">
+      <img src="IMG_6173.jpeg" alt="Grizzly Cookies" onerror="this.outerHTML='<div class=gallery-item>🍪</div>'">
+      <img src="IMG_6174.jpeg" alt="Grizzly Smoothies" onerror="this.outerHTML='<div class=gallery-item>🥤</div>'">
+      <img src="IMG_6175.jpeg" alt="Grizzly Treats" onerror="this.outerHTML='<div class=gallery-item>🧁</div>'">
+      <img src="IMG_6176.jpeg" alt="Grizzly Special" onerror="this.outerHTML='<div class=gallery-item>🍫</div>'">
+    </div>
+  </section>
+
+  <!-- ─── SMOOTHIES ─── -->
+  <section class="container" id="smoothies">
+    <h2 class="section-title"><span>🥤 Our Smoothies</span></h2>
+    <div class="smoothies-grid">
+      <div class="smoothie-card"><span class="icon">🍓</span><h3>Strawberry Blast</h3><div class="price">$6.99</div></div>
+      <div class="smoothie-card"><span class="icon">🥭</span><h3>Mango Paradise</h3><div class="price">$6.99</div></div>
+      <div class="smoothie-card"><span class="icon">🌴</span><h3>Tropical Grizzly</h3><div class="price">$7.49</div></div>
+      <div class="smoothie-card"><span class="icon">🍌</span><h3>Chocolate Banana Crunch</h3><div class="price">$7.49</div></div>
+      <div class="smoothie-card"><span class="icon">🫐</span><h3>Mixed Berry Delight</h3><div class="price">$6.99</div></div>
+      <div class="smoothie-card"><span class="icon">🥬</span><h3>Green Energy Smoothie</h3><div class="price">$7.99</div></div>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ─── -->
+  <section class="container" id="gallery">
+    <h2 class="section-title"><span>📸 Photo Gallery</span></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item"><img src="IMG_6173.jpeg" alt="Cookies" onerror="this.outerHTML='🍪'"></div>
+      <div class="gallery-item"><img src="IMG_6174.jpeg" alt="Smoothies" onerror="this.outerHTML='🥤'"></div>
+      <div class="gallery-item"><img src="IMG_6175.jpeg" alt="Treats" onerror="this.outerHTML='🧁'"></div>
+      <div class="gallery-item"><img src="IMG_6176.jpeg" alt="Special" onerror="this.outerHTML='🍫'"></div>
+      <div class="gallery-item">🍰</div>
+      <div class="gallery-item">🐻</div>
+    </div>
+  </section>
+
+  <!-- ─── REVIEWS ─── -->
+  <section class="container" id="reviews">
+    <h2 class="section-title"><span>⭐ Customer Reviews</span></h2>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p>"The giant cookie cake was incredible! Perfect for my son's birthday."</p><div class="author">— Sarah M.</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p>"Best smoothies in town! The Tropical Grizzly is my go-to."</p><div class="author">— James R.</div></div>
+      <div class="review-card"><div class="stars">★★★★★</div><p>"Fresh, warm cookies and amazing customer service. Highly recommend!"</p><div class="author">— Emily T.</div></div>
+    </div>
+  </section>
+
+  <!-- ─── ORDER ─── -->
+  <section class="container" id="order">
+    <div class="order-section">
+      <div class="order-flex">
+        <div class="order-info">
+          <h3>🎉 Order Now</h3>
+          <p><strong>📞 Call us:</strong> <a href="tel:+13472473201" style="color:#fff;text-decoration:underline;">347-247-3201</a></p>
+          <p><strong>📍 Location:</strong> 826 Rogers Av, Brooklyn, NY</p>
+          <p><strong>✅ Delivery &amp; Pickup available</strong></p>
+          <p><strong>⭐ Customer Rewards Program</strong> — earn points on every order!</p>
+          <table class="hours">
+            <tr><td class="day">Mon – Thu</td><td>9:00 AM – 8:00 PM</td></tr>
+            <tr><td class="day">Fri – Sat</td><td>9:00 AM – 10:00 PM</td></tr>
+            <tr><td class="day">Sunday</td><td>10:00 AM – 6:00 PM</td></tr>
+          </table>
+        </div>
+        <form id="orderForm">
+          <h3 style="font-family:'Fredoka One',cursive;margin-bottom:14px;font-size:1.1rem;">📝 Send us a message</h3>
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+          <select>
+            <option>General Inquiry</option>
+            <option>Cookie Cake Order</option>
+            <option>Smoothie Order</option>
+            <option>Catering</option>
+          </select>
+          <textarea placeholder="Your Message (include date, time, items...)"></textarea>
+          <button type="submit">Send Order Request</button>
+        </form>
+      </div>
+      <div class="map-placeholder">
+        <div class="big">📍</div>
+        <div><strong>Grizzly Cookies &amp; Smoothies</strong></div>
+        <div>826 Rogers Av, Brooklyn, NY</div>
+        <div style="margin-top:6px;font-size:0.85rem;opacity:0.7;">Google Maps Integration</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div style="font-size:2.5rem;margin-bottom:8px;">🐻</div>
+    <strong>Grizzly Cookies &amp; Smoothies</strong><br>
+    "Baked Big. Served Fresh. Loved By Everyone."<br><br>
+    📞 <a href="tel:+13472473201" style="color:var(--gold);text-decoration:none;">347-247-3201</a><br>
+    <div class="social">📘 🐦 📸</div>
+    <div style="margin-top:12px;opacity:0.5;">&copy; 2026 Grizzly Cookies &amp; Smoothies</div>
+  </footer>
+
+  <script>
+    // ── Falling Chocolate Chips ──
+    (function chips() {
+      const container = document.getElementById('chipContainer');
+      for (let i = 0; i < 20; i++) {
+        const chip = document.createElement('div');
+        chip.className = 'chip';
+        chip.style.left = Math.random() * 100 + '%';
+        chip.style.width = chip.style.height = (12 + Math.random() * 12) + 'px';
+        chip.style.animationDuration = (6 + Math.random() * 8) + 's';
+        chip.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(chip);
+      }
+    })();
+
+    // ── Cookie Crumble on Click ──
+    document.addEventListener('click', function(e) {
+      const container = document.getElementById('crumbleContainer');
+      for (let i = 0; i < 8; i++) {
+        const crumb = document.createElement('div');
+        crumb.className = 'crumble';
+        crumb.style.left = (e.clientX + (Math.random() - 0.5) * 20) + 'px';
+        crumb.style.top = (e.clientY + (Math.random() - 0.5) * 20) + 'px';
+        crumb.style.setProperty('--x', (Math.random() - 0.5) * 120 + 'px');
+        crumb.style.setProperty('--y', (Math.random() - 0.5) * 120 + 'px');
+        crumb.style.background = ['#5C3A1E','#8B5E3C','#F5A623','#3E2510'][Math.floor(Math.random() * 4)];
+        crumb.style.width = crumb.style.height = (6 + Math.random() * 8) + 'px';
+        container.appendChild(crumb);
+        setTimeout(() => crumb.remove(), 1000);
+      }
+    });
+
+    // ── Form submit ──
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('🎉 Thank you! We\'ll get back to you shortly. Call us at 347-247-3201 for faster service!');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
